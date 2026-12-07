@@ -1,23 +1,25 @@
 {
   "name": "dev-workflow-skills",
   "description": "Developer workflow skills: commit messages, design patterns, project documentation.",
-  "owner": { "name": "Himay Patel" },
+  "owner": {
+    "name": "Himay Patel"
+  },
   "plugins": [
     {
       "name": "git-commit",
-      "source": "./plugins/git-commit",
+      "source": "./skills/workflow/git-commit",
       "description": "Generates a Conventional Commits message from staged changes.",
       "version": "1.0.0"
     },
     {
       "name": "gof-design-patterns",
-      "source": "./plugins/gof-design-patterns",
+      "source": "./skills/engineering/gof-design-patterns",
       "description": "Picks the right Gang of Four design pattern for a design, refactor or review, and flags pattern misuse.",
       "version": "1.0.0"
     },
     {
       "name": "project-documentation",
-      "source": "./plugins/project-documentation",
+      "source": "./skills/workflow/project-documentation",
       "description": "Writes or restructures a project's README.md and docs/ folder.",
       "version": "1.0.0"
     }
