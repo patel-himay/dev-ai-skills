@@ -1,0 +1,5 @@
+{
+  "name": "git-commit",
+  "description": "Generates a Conventional Commits message from staged changes.",
+  "version": "1.0.0"
+}

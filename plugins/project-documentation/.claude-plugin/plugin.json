@@ -1,0 +1,5 @@
+{
+  "name": "project-documentation",
+  "description": "Writes or restructures a project's README.md and docs/ folder.",
+  "version": "1.0.0"
+}
