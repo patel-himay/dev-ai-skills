@@ -1,7 +1,7 @@
 {
   "name": "dev-workflow-skills",
   "description": "Developer workflow skills: commit messages, design patterns, project documentation.",
-  "owner": { "name": "Your Team" },
+  "owner": { "name": "Himay Patel" },
   "plugins": [
     {
       "name": "git-commit",

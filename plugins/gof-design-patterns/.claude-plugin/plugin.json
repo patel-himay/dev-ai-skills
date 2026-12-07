@@ -1,5 +1,6 @@
 {
   "name": "gof-design-patterns",
   "description": "Picks the right Gang of Four design pattern for a design, refactor or review, and flags pattern misuse.",
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "author": { "name": "Himay Patel" }
 }

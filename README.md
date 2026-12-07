@@ -10,21 +10,21 @@ A plugin marketplace for Claude with one plugin per skill, so you install only t
 
 ## Install
 
-**claude.ai / desktop app (your account):** Customize → Plugins → Add → Add marketplace → enter `<owner>/<repo>`, then **Add** the plugins you want.
+**claude.ai / desktop app (your account):** Customize → Plugins → Add → Add marketplace → enter `patel-himay/dev-ai-skills`, then **Add** the plugins you want.
 
 **Organization (Owner):** Organization settings → Plugins & skills → Marketplaces → Add → Sync from GitHub / Sync from GitLab. Then set each plugin's access in Inventory.
 
 **Claude Code CLI:**
 
 ```
-/plugin marketplace add <owner>/<repo>
+/plugin marketplace add patel-himay/dev-ai-skills
 /plugin install git-commit@dev-workflow-skills
 ```
 
 **Other agents (Cursor, Codex, …):**
 
 ```bash
-npx skills add <owner>/<repo> --skill git-commit
+npx skills add patel-himay/dev-ai-skills --skill git-commit
 ```
 
 ## Layout
