@@ -1,12 +1,12 @@
 # dev-workflow-skills
 
-A plugin marketplace for Claude with one plugin per category, so you install only the groups you need.
+A plugin marketplace for Claude with one plugin per skill, so you install only the ones you need.
 
-| Plugin | Skill | What it does |
+| Plugin | Category | What it does |
 |---|---|---|
-| `workflow` | `git-commit` | Generates a Conventional Commits message from staged changes |
-| `workflow` | `project-documentation` | Writes or restructures a project's `README.md` and `docs/` folder |
-| `engineering` | `gof-design-patterns` | Picks the right Gang of Four pattern for a design, refactor or review, and flags misuse |
+| `git-commit` | workflow | Generates a Conventional Commits message from staged changes |
+| `project-documentation` | workflow | Writes or restructures a project's `README.md` and `docs/` folder |
+| `gof-design-patterns` | engineering | Picks the right Gang of Four pattern for a design, refactor or review, and flags misuse |
 
 ## Install
 
@@ -18,8 +18,7 @@ A plugin marketplace for Claude with one plugin per category, so you install onl
 
 ```
 /plugin marketplace add patel-himay/dev-ai-skills
-/plugin install workflow@dev-workflow-skills
-/plugin install engineering@dev-workflow-skills
+/plugin install git-commit@dev-workflow-skills
 ```
 
 **Other agents (Cursor, Codex, …):**
@@ -31,16 +30,18 @@ npx skills add patel-himay/dev-ai-skills --skill git-commit
 ## Layout
 
 ```
-.claude-plugin/marketplace.json      # lists every plugin, one per category
-skills/<category>/<name>/SKILL.md    # the skill itself
+.claude-plugin/marketplace.json                    # lists every plugin
+skills/<category>/<name>/.claude-plugin/plugin.json
+skills/<category>/<name>/skills/<name>/SKILL.md    # the skill itself
 ```
 
 ## Add a skill
 
-1. Create `skills/<category>/<name>/SKILL.md` (frontmatter `name` must equal `<name>`).
-2. In `.claude-plugin/marketplace.json`, bump the category's `version`. For a new category, copy an existing entry and change its `name`, `description` and `skills` path.
-3. Push, then **Check for updates** on the marketplace in Claude (or wait for auto-sync).
+1. Pick a category (`engineering`, `workflow`, or a new one) and create `skills/<category>/<name>/skills/<name>/SKILL.md` (frontmatter `name` must equal `<name>`).
+2. Add `skills/<category>/<name>/.claude-plugin/plugin.json` with the same `name`.
+3. Add an entry to `.claude-plugin/marketplace.json` with `"source": "./skills/<category>/<name>"`.
+4. Push, then **Check for updates** on the marketplace in Claude (or wait for auto-sync).
 
 ## Update a skill
 
-Edit its `SKILL.md`, bump the category's `version` in `marketplace.json`, and push.
+Edit its `SKILL.md`, bump `version` in both `plugin.json` and `marketplace.json`, and push.
